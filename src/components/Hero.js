@@ -3,7 +3,7 @@ import tw from "twin.macro";
 import styled from "styled-components";
 import { css } from "styled-components/macro"; //eslint-disable-line
 
-import Header, { NavLinks } from "components/constants/Header.js";
+import Header from "components/constants/Header.js";
 import ResponsiveVideoEmbed from "../helpers/ResponsiveVideoEmbed.js";
 import HeroImgSrc from "../assets/daniel-sessler-_3DI_vx2ygg-unsplash.jpg";
 
@@ -34,7 +34,7 @@ const SlantedBackground = styled.span`
   }
 `;
 
-const PrimaryAction = tw.button`px-8 py-3 mt-10 text-sm sm:text-base sm:mt-16 sm:px-8 sm:py-4 bg-tertiary-800 text-accent font-bold rounded shadow transition duration-200 hocus:bg-accent hocus:text-tertiary-800 focus:shadow-outline`;
+const PrimaryAction = tw.a`inline-block px-8 py-3 mt-10 text-sm sm:text-base sm:mt-16 sm:px-8 sm:py-4 bg-tertiary-800 text-accent font-bold rounded shadow transition duration-200 hocus:bg-accent hocus:text-tertiary-800 focus:shadow-outline`;
 
 const StyledResponsiveVideoEmbed = styled(ResponsiveVideoEmbed)`
   padding-bottom: 56.25% !important;
@@ -52,7 +52,6 @@ export default () => {
       <OpacityOverlay />
       <HeroContainer>
         <Header />
-        <NavLinks />
         <TwoColumn>
           <LeftColumn>
             <Heading>
@@ -60,7 +59,7 @@ export default () => {
               <br />
               <SlantedBackground>For Your Forest.</SlantedBackground>
             </Heading>
-            <PrimaryAction>My Services</PrimaryAction>
+            <PrimaryAction href="#services">My Services</PrimaryAction>
           </LeftColumn>
           <RightColumn>
             <StyledResponsiveVideoEmbed

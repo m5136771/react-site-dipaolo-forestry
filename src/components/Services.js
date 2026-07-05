@@ -52,23 +52,23 @@ export default ({
     {
       imageSrc: ForestIcon,
       title: "Forest Management Plans",
-      description: "We strictly only deal with vendors that provide top notch security.",
-      url: "https://timerse.com"
+      description: "Comprehensive written plans tailored to your goals for your land — timber production, wildlife habitat, recreation, and long-term forest health.",
+      url: "#contact"
     },
     {
       imageSrc: AgreementIcon,
       title: "Timber Sales",
-      description: "Lorem ipsum donor amet siti ceali placeholder text",
-      url: "https://google.com"
+      description: "Full administration of your timber sale, from inventory and appraisal through competitive bidding, contracts, and harvest oversight — so you get a fair price.",
+      url: "#contact"
     },
     {
       imageSrc: EcologyIcon,
       title: "Sustainable Forestry Consultations",
-      description: "Lorem ipsum donor amet siti ceali placeholder text",
-      url: "https://reddit.com"
+      description: "Practical guidance on sustainable harvesting, reforestation, and conservation practices that protect the long-term value and health of your woodland.",
+      url: "#contact"
     }
   ],
-  linkText = "Learn More",
+  linkText = "Get in Touch",
   heading = "How Can I Help?",
   subheading = "Services",
   description = "",
