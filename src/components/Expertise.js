@@ -41,8 +41,8 @@ export default ({
     </>
   ),
   description = "As a Maryland resident and licensed professional forester with 30+ years of experience, I have managed public and private forests across the state. I am a member of various forestry organizations and have received awards for my work.",
-  primaryButtonText = "See Accomplishments",
-  primaryButtonUrl = "https://google.com",
+  primaryButtonText = "Get in Touch",
+  primaryButtonUrl = "#contact",
   imageContainerCss = null,
   imageInsideDiv = true,
   statistics = null,
@@ -51,16 +51,16 @@ export default ({
 
   const defaultStatistics = [
     {
-      key: "Clients",
-      value: "2282+"
+      key: "Years of Experience",
+      value: "30+"
     },
     {
-      key: "Projects",
-      value: "3891+"
+      key: "Licensed Forester Since",
+      value: "1987"
     },
     {
-      key: "Awards",
-      value: "1000+"
+      key: "Serving",
+      value: "MD & DE"
     }
   ];
 

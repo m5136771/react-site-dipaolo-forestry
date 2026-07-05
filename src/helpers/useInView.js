@@ -4,7 +4,8 @@ import { useInView as useInViewFromFramer } from 'framer-motion'
 export default function useInView({ once = true, margin = "-30px 0px 0px 0px"} = {}) {
   const ref = useRef(null)
   const isInView = useInViewFromFramer(ref, {
-    once: once
+    once: once,
+    margin: margin
   })
 
   return [ref, isInView]

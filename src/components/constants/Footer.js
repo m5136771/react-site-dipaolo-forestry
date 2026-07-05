@@ -1,7 +1,7 @@
 import React from "react";
 import tw from "twin.macro";
 import {Container as ContainerBase } from "../misc/Layouts"
-import logo from "assets/logo-badge.svg";
+import logo from "assets/logo-badge.png";
 
 
 const Container = tw(ContainerBase)`bg-primary-200 text-white -mx-8 -mb-8`
@@ -22,18 +22,16 @@ export default () => {
       <Content>
         <Row>
           <LogoContainer>
-            <LogoImg src={logo} />
+            <LogoImg src={logo} alt="DiPaolo Forestry logo" />
           </LogoContainer>
           <LinksContainer>
             <Link href="#services">Services</Link>
-            <Link href="#locations">Locations</Link>
-            <Link href="#press">Press</Link>
             <Link href="#about">About</Link>
             <Link href="#faq">FAQ</Link>
             <Link href="#contact">Contact</Link>
           </LinksContainer>
           <CopyrightText>
-            &copy; Copyright 2023, DiPaolo Forestry, All Rights Reserved.
+            &copy; Copyright {new Date().getFullYear()}, DiPaolo Forestry, All Rights Reserved.
           </CopyrightText>
         </Row>
       </Content>

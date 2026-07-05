@@ -6,7 +6,7 @@ import { css } from "styled-components/macro"; //eslint-disable-line
 
 import useAnimatedNavToggler from "../../helpers/useAnimatedNavToggler.js";
 
-import logo from "../../assets/logo-badge.svg";
+import logo from "../../assets/logo-badge.png";
 import { ReactComponent as MenuIcon } from "feather-icons/dist/icons/menu.svg";
 import { ReactComponent as CloseIcon } from "feather-icons/dist/icons/x.svg";
 
@@ -59,8 +59,6 @@ export default ({ roundedHeaderButton = false, logoLink, links, className, colla
   const defaultLinks = [
     <NavLinks key={1}>
       <NavLink href="#services">Services</NavLink>
-      <NavLink href="#locations">Locations</NavLink>
-      <NavLink href="#press">Press</NavLink>
       <NavLink href="#about">About</NavLink>
       <NavLink href="#faq">FAQ</NavLink>
       <PrimaryLink css={roundedHeaderButton && tw`rounded-full`}href="#contact">Contact</PrimaryLink>
@@ -72,7 +70,7 @@ export default ({ roundedHeaderButton = false, logoLink, links, className, colla
 
   const defaultLogoLink = (
     <LogoLink href="/">
-      <img src={logo} alt="logo" />
+      <img src={logo} alt="DiPaolo Forestry logo" />
     </LogoLink>
   );
 
@@ -88,10 +86,10 @@ export default ({ roundedHeaderButton = false, logoLink, links, className, colla
 
       <MobileNavLinksContainer css={collapseBreakpointCss.mobileNavLinksContainer}>
         {logoLink}
-        <MobileNavLinks initial={{ x: "150%", display: "none" }} animate={animation} css={collapseBreakpointCss.mobileNavLinks}>
+        <MobileNavLinks initial={{ x: "150%", display: "none" }} animate={animation} css={collapseBreakpointCss.mobileNavLinks} onClick={showNavLinks ? toggleNavbar : undefined}>
           {links}
         </MobileNavLinks>
-        <NavToggle onClick={toggleNavbar} className={showNavLinks ? "open" : "closed"}>
+        <NavToggle onClick={toggleNavbar} className={showNavLinks ? "open" : "closed"} aria-label={showNavLinks ? "Close menu" : "Open menu"} aria-expanded={showNavLinks}>
           {showNavLinks ? <CloseIcon tw="w-6 h-6" /> : <MenuIcon tw="w-6 h-6" />}
         </NavToggle>
       </MobileNavLinksContainer>
