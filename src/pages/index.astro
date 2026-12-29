@@ -1,0 +1,205 @@
+---
+import '@fontsource-variable/besley';
+import '@fontsource-variable/public-sans';
+import '../styles/site.css';
+import { getImage, Image, Picture } from 'astro:assets';
+import tony from '../assets/tony-dipaolo.jpg';
+import badge from '../assets/badge.png';
+import map from '../components/counties.json';
+import { stages, WIDTH, HEIGHT } from '../components/stand.js';
+import { facts } from '../facts.js';
+import { content as t } from '../content.js';
+
+const home = new URL('/', Astro.site).href;
+const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(t.contact.emailSubject)}&body=${encodeURIComponent(t.contact.emailBody)}`;
+const questions = [...(facts.payment ? [{ q: 'How is Tony paid?', a: facts.payment }] : []), ...t.questions.items];
+const drawings = stages();
+const share = await getImage({ src: tony, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
+const counties = (state) => map.served.filter((c) => c.state === state);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: facts.name,
+  url: home,
+  telephone: '+1-' + facts.phone,
+  email: facts.email,
+  founder: { '@type': 'Person', name: facts.person, jobTitle: 'Licensed forester' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Snow Hill', addressRegion: 'MD', addressCountry: 'US' },
+  areaServed: map.served.map((c) => `${c.name} County, ${c.state}`),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#232b02" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="canonical" href={home} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={home} />
+    <meta property="og:image" content={new URL(share.src, Astro.site).href} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <a class="wordmark" href="/"><img src="/icon.svg" alt="" width="44" height="44" />{facts.name}</a>
+      <nav class="bar-links">
+        <a href="#services">Services</a>
+        <a href="#area">Service area</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a class="bar-contact" href="#contact">Contact</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-photo">
+          <Picture src={tony} alt={t.hero.photoAlt} formats={['webp']} widths={[480, 800, 1200, 1800]} sizes="(min-width: 900px) 56vw, 100vw" quality={70} loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hero-text">
+          <h1>{t.hero.title}</h1>
+          <p>{t.hero.body}</p>
+          <div class="actions">
+            <a class="button" href={facts.phoneLink}>Call {facts.phone}</a>
+            <a class="quiet" href={mailto}>Send an email</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="credentials wrap" id="credentials">
+        <Image class="seal" src={badge} alt={t.contact.badgeAlt} width={260} densities={[1, 2]} />
+        <div>
+          <h2>{t.credentials.title}</h2>
+          {t.credentials.body.map((p) => <p>{p}</p>)}
+        </div>
+        <dl>
+          <div>
+            <dt>Maryland license</dt>
+            <dd>{t.credentials.license}<a href={facts.directoryUrl}>{t.credentials.licenseLink}</a></dd>
+          </div>
+          <div>
+            <dt>Delaware</dt>
+            <dd>{t.credentials.delaware}<a href={facts.delawareUrl}>{t.credentials.delawareLink}</a></dd>
+          </div>
+          {facts.memberships.length > 0 && <div><dt>Memberships</dt><dd>{facts.memberships.join(', ')}</dd></div>}
+          {facts.awards.length > 0 && <div><dt>Awards</dt><dd>{facts.awards.join(', ')}</dd></div>}
+        </dl>
+      </section>
+
+      <div>
+        <section class="start wrap" id="start">
+          <h2>{t.start.title}</h2>
+          <dl>
+            {t.start.items.map((item) => (
+              <div>
+                <dt>{item.name}</dt>
+                <dd>
+                  {item.body}
+                  {item.link && <a href={facts.taxProgramUrl}>{item.link}</a>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="services" id="services">
+          <div class="services-head">
+            <h2>{t.services.title}</h2>
+            <p>{t.services.intro}</p>
+          </div>
+          <ol class="stages">
+            {t.services.stages.map((stage, i) => (
+              <li>
+                <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+                <defs>
+                  {drawings[i].defs.map((tree) => (
+                    <g id={tree.id}>
+                      <path d={tree.bole} />
+                      {tree.limbs && <path class="limbs" d={tree.limbs} />}
+                      {tree.leaf && <path d={tree.leaf} />}
+                    </g>
+                  ))}
+                </defs>
+                {drawings[i].rows.map((row) => (
+                  <g class={`tone-${row.tone}`}>
+                    {row.trees.map((tree) => <use href={`#${tree.id}`} transform={tree.transform} />)}
+                  </g>
+                ))}
+              </svg>
+                <div class="stage-text">
+                  <h3>{stage.name}</h3>
+                  <p>{stage.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="caption">{t.services.caption}</p>
+        </section>
+
+        <section class="area" id="area">
+          <div class="wrap area-grid">
+            <div class="area-text">
+              <h2>{t.area.title}</h2>
+              <p>{t.area.body}</p>
+              <h3>Maryland</h3>
+              <ul>{counties('MD').map((c) => <li>{c.name} <span>{c.towns}</span></li>)}</ul>
+              <h3>Delaware</h3>
+              <ul>{counties('DE').map((c) => <li>{c.name} <span>{c.towns}</span></li>)}</ul>
+            </div>
+            <svg class="map" viewBox="19 6 160 221" role="img" aria-label={t.area.mapAlt}>
+              {map.served.map((c) => <path d={c.d} />)}
+              {map.served.map((c) => (
+                <text x={c.x} y={c.y}>
+                  {c.name.includes(' ') ? c.name.split(' ').map((word, n) => <tspan x={c.x} dy={n ? 6.8 : -3.4}>{word}</tspan>) : c.name}
+                </text>
+              ))}
+            </svg>
+          </div>
+        </section>
+
+        <section class="questions wrap" id="questions">
+          <h2>{t.questions.title}</h2>
+          <div>
+            {questions.map((item, i) => (
+              <details open={i === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <nav class="dock" aria-label="Contact">
+          <a class="button" href={facts.phoneLink}>Call {facts.phone}</a>
+          <a class="button outline" href={mailto}>Email</a>
+          {facts.whatsapp && <a class="button" href={`https://wa.me/${facts.whatsapp}`}>WhatsApp</a>}
+        </nav>
+      </div>
+    </main>
+
+    <footer class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.body}</p>
+          <a class="phone" href={facts.phoneLink}>{facts.phone}</a>
+          <a class="email" href={mailto}>{facts.email}</a>
+          <p class="contact-lines">
+            {facts.whatsapp && <a href={`https://wa.me/${facts.whatsapp}`}>WhatsApp</a>}
+            <span>{facts.town}</span>
+          </p>
+        </div>
+        <Image class="badge" src={badge} alt={t.contact.badgeAlt} width={300} densities={[1, 2]} />
+      </div>
+      <p class="wrap credit">{t.contact.photoCredit}</p>
+    </footer>
+  </body>
+</html>
