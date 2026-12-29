@@ -83,22 +83,22 @@ export function stages() {
 
   return [
     [
-      layer('rust', [38, 142, 236], (x, i) => stump(x, [17, 14, 19][i], [12, 9, 14][i])),
-      layer('mid', row(9, r, 0.3), (x) => youngPine(x, 13 + r() * 6, r)),
+      layer('near', [38, 142, 236], (x, i) => stump(x, [17, 14, 19][i], [12, 9, 14][i])),
+      layer('near', row(9, r, 0.3), (x) => youngPine(x, 13 + r() * 6, r)),
     ],
     [
       layer('far', row(15, r, 0.5), (x) => youngPine(x, 92 + r() * 24, r)),
-      layer('mid', row(13, r, 0.6), (x) => youngPine(x, 74 + r() * 26, r)),
+      layer('near', row(13, r, 0.6), (x) => youngPine(x, 74 + r() * 26, r)),
       layer('near', row(11, r, 0.6), (x) => youngPine(x, 46 + r() * 26, r)),
     ],
     [
       layer('far', row(9, r, 0.5), (x) => tallPine(x, 178 + r() * 16, 0.42, r)),
-      layer('mid', row(7, r, 0.4), (x) => tallPine(x, 160 + r() * 22, 0.42, r)),
+      layer('near', row(7, r, 0.4), (x) => tallPine(x, 160 + r() * 22, 0.42, r)),
     ],
     [
       layer('far', row(4, r, 0.4, -14), (x) => tallPine(x, 238 + r() * 14, 0.36, r)),
       layer('near', row(3, r, 0.35, 10), (x) => tallPine(x, 264 + r() * 18, 0.38, r)),
-      layer('mid', [118], (x) => youngPine(x, 34, r)),
+      layer('near', [118], (x) => youngPine(x, 34, r)),
     ],
   ];
 }

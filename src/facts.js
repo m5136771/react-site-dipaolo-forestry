@@ -1,4 +1,4 @@
-// Facts about the business, in one place. Every page and language reads from here.
+// Facts about the business, in one place. The page reads from here.
 // Sources: University of Maryland Extension FS-1059 (Nov 16, 2026) and the
 // Delaware Department of Agriculture consulting foresters directory (2025).
 export const facts = {
@@ -19,7 +19,7 @@ export const facts = {
   whatsapp: null,
 
   // GAP: Tony's memberships and awards. The old site mentioned both without
-  // naming any. Add real names here and they appear under "About".
+  // naming any. Add real names here and they appear beside his license.
   memberships: [],
   awards: [],
 };
