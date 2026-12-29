@@ -6,7 +6,7 @@ import { getImage, Image, Picture } from 'astro:assets';
 import tony from '../assets/tony-dipaolo.jpg';
 import badge from '../assets/badge.png';
 import map from '../components/counties.json';
-import { stages, GROUND } from '../components/stand.js';
+import { stages, WIDTH, HEIGHT } from '../components/stand.js';
 import { facts } from '../facts.js';
 import { content as t } from '../content.js';
 
@@ -97,9 +97,22 @@ const schema = {
           <ol class="stages">
             {t.services.stages.map((stage, i) => (
               <li>
-                <svg viewBox={`0 0 320 ${GROUND}`} aria-hidden="true" preserveAspectRatio="xMidYMax slice">
-                  {drawings[i].map((l) => <path class={`tone-${l.tone}`} d={l.d} />)}
-                </svg>
+                <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+                <defs>
+                  {drawings[i].defs.map((tree) => (
+                    <g id={tree.id}>
+                      <path d={tree.bole} />
+                      {tree.limbs && <path class="limbs" d={tree.limbs} />}
+                      {tree.leaf && <path d={tree.leaf} />}
+                    </g>
+                  ))}
+                </defs>
+                {drawings[i].rows.map((row) => (
+                  <g class={`tone-${row.tone}`}>
+                    {row.trees.map((tree) => <use href={`#${tree.id}`} transform={tree.transform} />)}
+                  </g>
+                ))}
+              </svg>
                 <div class="stage-text">
                   <h3>{stage.name}</h3>
                   <p>{stage.body}</p>
@@ -107,6 +120,7 @@ const schema = {
               </li>
             ))}
           </ol>
+          <p class="caption">{t.services.caption}</p>
         </section>
 
         <section class="planning wrap">

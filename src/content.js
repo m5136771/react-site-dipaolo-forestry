@@ -16,6 +16,7 @@ export const content = {
   services: {
     title: 'Services through the life of a forest',
     intro: 'Each stage of a stand calls for different work. Tony advises landowners from planting through final harvest.',
+    caption: 'Shown: loblolly pine, from seedling to sawtimber',
     stages: [
       { name: 'Regeneration', body: 'Reforestation and planting after a harvest or on open land, with coordination of cost-share programs.' },
       { name: 'Young stands', body: 'Timber stand improvement, so that growth goes to the best trees and is not lost to crowding.' },

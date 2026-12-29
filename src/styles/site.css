@@ -81,8 +81,12 @@ img, svg { display: block; max-width: 100%; }
 .stages li:nth-child(4) svg { aspect-ratio: 320 / 295; }
 .stage-text { background: var(--paper); border-top: 3px solid var(--pine); padding: 1.1rem var(--edge) 2rem; }
 .stage-text p { margin-top: 0.4rem; }
-.tone-far { fill: var(--moss); }
-.tone-near { fill: var(--needle); }
+.stages svg { fill: currentColor; }
+.limbs { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
+.tone-far { color: var(--moss); }
+.tone-near { color: var(--needle); }
+
+.caption { max-width: none; padding: 0 var(--edge) 0.5rem; background: var(--paper); font-size: 0.95rem; color: var(--needle); }
 
 /* Planning and valuation */
 .planning { padding-block: calc(var(--gap) * 0.6) var(--gap); }
