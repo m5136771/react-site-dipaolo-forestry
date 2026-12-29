@@ -25,7 +25,7 @@ export function stages() {
   reseed(1987);
   return [
     {
-      defs: [...several('seedling', 3, (i) => seedling(3.4 + i * 0.7)), ...several('stump', 2, (i) => stump(6.5 + i * 1.5, 3.5))],
+      defs: [...several('seedling', 3, (i) => seedling(4.2 + i * 0.7)), ...several('stump', 2, (i) => stump(6.5 + i * 1.5, 3.5))],
       rows: [
         row('near', 'stump', 2, 5, { jitter: 0.8, scale: [0.9, 1.15] }),
         row('near', 'seedling', 3, 13, { jitter: 0.25 }),

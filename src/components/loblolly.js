@@ -82,12 +82,19 @@ export function pine({ feet, crown, spread, trunk, whorls, size, shape, stubs = 
   return { bole, leaf, limbs };
 }
 
-// A planted seedling: a short stem with a few upright tufts of long needles.
+// A planted seedling: one bushy tuft of long needles, rising and arching from a short stem.
 export function seedling(feet) {
   const h = feet * FOOT;
-  let leaf = tuft(0, -h, 2.5);
-  for (const [s, x] of [[0.72, -2.4], [0.62, 2.5], [0.4, -2.9], [0.32, 2.7]]) leaf += tuft(x, -h * s, 2.2);
-  return { bole: `M-.5 1L-.3 ${f(-h)}H.3L.5 1z`, leaf, limbs: '' };
+  let leaf = '';
+  for (let i = 0; i < 26; i++) {
+    const y = -h * (0.18 + 0.5 * (i / 26));
+    const angle = between(-1, 1) * (1.5 - 0.75 * (i / 26));
+    const length = h * between(0.42, 0.58);
+    const tx = Math.sin(angle) * length;
+    const ty = y - Math.cos(angle) * length;
+    leaf += `M-.45 ${f(y)}Q${f(tx * 0.45)} ${f(y - (y - ty) * 0.8 - 1)} ${f(tx)} ${f(ty)}Q${f(tx * 0.4 + 0.5)} ${f(y - (y - ty) * 0.6)} .45 ${f(y)}z`;
+  }
+  return { bole: `M-.6 1L-.4 ${f(-h * 0.7)}H.4L.6 1z`, leaf, limbs: '' };
 }
 
 export const stump = (w, h) => ({ bole: `M${-w * 0.62} 1L${-w / 2} ${-h}L${w * 0.46} ${-h - 0.8}L${w * 0.62} 1z`, leaf: '', limbs: '' });

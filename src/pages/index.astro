@@ -11,10 +11,11 @@ import { facts } from '../facts.js';
 import { content as t } from '../content.js';
 
 const home = new URL('/', Astro.site).href;
-const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(t.contact.emailSubject)}`;
+const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(t.contact.emailSubject)}&body=${encodeURIComponent(t.contact.emailBody)}`;
+const questions = [...(facts.payment ? [{ q: 'How is Tony paid?', a: facts.payment }] : []), ...t.questions.items];
 const drawings = stages();
 const share = await getImage({ src: tony, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
-const counties = (state) => map.served.filter((c) => c.state === state).map((c) => c.name).join(', ');
+const counties = (state) => map.served.filter((c) => c.state === state);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -49,7 +50,7 @@ const schema = {
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="bar">
-      <a class="wordmark" href="/">{facts.name}</a>
+      <a class="wordmark" href="/"><img src="/icon.svg" alt="" width="44" height="44" />{facts.name}</a>
       <nav class="bar-links">
         <a href="#services">Services</a>
         <a href="#area">Service area</a>
@@ -74,22 +75,41 @@ const schema = {
       </section>
 
       <section class="credentials wrap" id="credentials">
+        <Image class="seal" src={badge} alt={t.contact.badgeAlt} width={260} densities={[1, 2]} />
         <div>
           <h2>{t.credentials.title}</h2>
-          <p>{t.credentials.body}</p>
+          {t.credentials.body.map((p) => <p>{p}</p>)}
         </div>
         <dl>
           <div>
-            <dt>License</dt>
-            <dd>Maryland No. {facts.licenseNumber}<a href={facts.directoryUrl}>{t.credentials.licenseLink}</a></dd>
+            <dt>Maryland license</dt>
+            <dd>{t.credentials.license}<a href={facts.directoryUrl}>{t.credentials.licenseLink}</a></dd>
           </div>
-          <div><dt>Licensed since</dt><dd>{facts.licensedSince}</dd></div>
+          <div>
+            <dt>Delaware</dt>
+            <dd>{t.credentials.delaware}<a href={facts.delawareUrl}>{t.credentials.delawareLink}</a></dd>
+          </div>
           {facts.memberships.length > 0 && <div><dt>Memberships</dt><dd>{facts.memberships.join(', ')}</dd></div>}
           {facts.awards.length > 0 && <div><dt>Awards</dt><dd>{facts.awards.join(', ')}</dd></div>}
         </dl>
       </section>
 
       <div>
+        <section class="start wrap" id="start">
+          <h2>{t.start.title}</h2>
+          <dl>
+            {t.start.items.map((item) => (
+              <div>
+                <dt>{item.name}</dt>
+                <dd>
+                  {item.body}
+                  {item.link && <a href={facts.taxProgramUrl}>{item.link}</a>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section class="services" id="services">
           <div class="services-head">
             <h2>{t.services.title}</h2>
@@ -124,34 +144,23 @@ const schema = {
           <p class="caption">{t.services.caption}</p>
         </section>
 
-        <section class="planning wrap">
-          <h2>{t.planning.title}</h2>
-          <dl>
-            {t.planning.items.map((item) => (
-              <div>
-                <dt>{item.name}</dt>
-                <dd>
-                  {item.body}
-                  {item.link && <a href={facts.taxProgramUrl}>{item.link}</a>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         <section class="area" id="area">
           <div class="wrap area-grid">
             <div class="area-text">
               <h2>{t.area.title}</h2>
               <p>{t.area.body}</p>
               <h3>Maryland</h3>
-              <p>{counties('MD')}</p>
+              <ul>{counties('MD').map((c) => <li>{c.name} <span>{c.towns}</span></li>)}</ul>
               <h3>Delaware</h3>
-              <p>{counties('DE')}</p>
+              <ul>{counties('DE').map((c) => <li>{c.name} <span>{c.towns}</span></li>)}</ul>
             </div>
             <svg class="map" viewBox="19 6 160 221" role="img" aria-label={t.area.mapAlt}>
               {map.served.map((c) => <path d={c.d} />)}
-              {map.served.map((c) => <text x={c.x} y={c.y}>{c.name}</text>)}
+              {map.served.map((c) => (
+                <text x={c.x} y={c.y}>
+                  {c.name.includes(' ') ? c.name.split(' ').map((word, n) => <tspan x={c.x} dy={n ? 6.8 : -3.4}>{word}</tspan>) : c.name}
+                </text>
+              ))}
             </svg>
           </div>
         </section>
@@ -159,7 +168,7 @@ const schema = {
         <section class="questions wrap" id="questions">
           <h2>{t.questions.title}</h2>
           <div>
-            {t.questions.items.map((item, i) => (
+            {questions.map((item, i) => (
               <details open={i === 0}>
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
@@ -170,6 +179,7 @@ const schema = {
 
         <nav class="dock" aria-label="Contact">
           <a class="button" href={facts.phoneLink}>Call {facts.phone}</a>
+          <a class="button outline" href={mailto}>Email</a>
           {facts.whatsapp && <a class="button" href={`https://wa.me/${facts.whatsapp}`}>WhatsApp</a>}
         </nav>
       </div>
@@ -181,8 +191,8 @@ const schema = {
           <h2>{t.contact.title}</h2>
           <p>{t.contact.body}</p>
           <a class="phone" href={facts.phoneLink}>{facts.phone}</a>
+          <a class="email" href={mailto}>{facts.email}</a>
           <p class="contact-lines">
-            <a href={mailto}>{facts.email}</a>
             {facts.whatsapp && <a href={`https://wa.me/${facts.whatsapp}`}>WhatsApp</a>}
             <span>{facts.town}</span>
           </p>
