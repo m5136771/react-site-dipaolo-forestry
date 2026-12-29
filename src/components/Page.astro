@@ -1,0 +1,189 @@
+---
+import '@fontsource-variable/national-park';
+import '../styles/site.css';
+import { getImage, Image, Picture } from 'astro:assets';
+import tony from '../assets/tony-dipaolo.jpg';
+import badge from '../assets/badge.png';
+import map from './counties.json';
+import { stages, GROUND } from './stand.js';
+import { facts } from '../facts.js';
+import en from '../i18n/en.js';
+import pt from '../i18n/pt.js';
+import es from '../i18n/es.js';
+
+const { t } = Astro.props;
+const languages = [
+  { t: en, short: 'EN', name: 'English' },
+  { t: pt, short: 'PT', name: 'Português' },
+  { t: es, short: 'ES', name: 'Español' },
+];
+const url = (path) => new URL(path, Astro.site).href;
+const mailto = `mailto:${facts.email}?subject=${encodeURIComponent(t.emailSubject)}`;
+const drawings = stages();
+const share = await getImage({ src: tony, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
+const counties = (state) => map.served.filter((c) => c.state === state).map((c) => c.name).join(', ');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: facts.name,
+  url: url('/'),
+  telephone: '+1-' + facts.phone,
+  email: facts.email,
+  founder: { '@type': 'Person', name: facts.person, jobTitle: 'Licensed forester' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Snow Hill', addressRegion: 'MD', addressCountry: 'US' },
+  areaServed: map.served.map((c) => `${c.name} County, ${c.state}`),
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#232b02" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="canonical" href={url(t.path)} />
+    {languages.map((l) => <link rel="alternate" hreflang={l.t.lang} href={url(l.t.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('/')} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(t.path)} />
+    <meta property="og:image" content={url(share.src)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="bar">
+      <a class="wordmark" href={t.path}>{facts.name}</a>
+      <nav class="bar-links">
+        <a href="#services">{t.nav.services}</a>
+        <a href="#about">{t.nav.about}</a>
+        <a href="#questions">{t.nav.questions}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <nav class="languages" aria-label={t.langLabel}>
+        {languages.map((l) => (
+          <a href={l.t.path} hreflang={l.t.lang} lang={l.t.lang} aria-label={l.name} aria-current={l.t === t ? 'page' : undefined}>{l.short}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-photo">
+          <Picture src={tony} alt={t.hero.photoAlt} formats={['webp']} widths={[480, 800, 1200, 1800]} sizes="(min-width: 900px) 56vw, 100vw" quality={70} loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hero-text">
+          <h1>{t.hero.title}</h1>
+          <p>{t.hero.body}</p>
+          <div class="actions">
+            <a class="button" href={facts.phoneLink}>{t.callNumber}</a>
+            <a class="quiet" href={mailto}>{t.emailTony}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stand" id="services">
+        <div class="stand-head">
+          <h2>{t.stand.title}</h2>
+          <p>{t.stand.intro}</p>
+        </div>
+      </section>
+
+      <div class="after-hero">
+      <section class="stand" aria-label={t.nav.services}>
+        <ol class="stages">
+          {t.stand.stages.map((stage, i) => (
+            <li>
+              <svg viewBox={`0 0 320 ${GROUND}`} aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+                {drawings[i].map((l) => <path class={`tone-${l.tone}`} d={l.d} />)}
+              </svg>
+              <div class="stage-text">
+                <h3>{stage.name}</h3>
+                <p>{stage.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="always wrap">
+        <h2>{t.stand.alwaysTitle}</h2>
+        <dl>
+          {t.stand.always.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>
+                {item.body}
+                {item.link && <a href={facts.taxProgramUrl}>{item.link}</a>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="about" id="about">
+        <div class="wrap about-grid">
+          <div class="about-text">
+            <h2>{t.about.title}</h2>
+            <p>{t.about.body}</p>
+            <p class="license">
+              <strong>{t.about.license}</strong>
+              <a href={facts.directoryUrl}>{t.about.licenseLink}</a>
+            </p>
+            {facts.memberships.length > 0 && <p><strong>{t.about.memberships}</strong> {facts.memberships.join(', ')}</p>}
+            {facts.awards.length > 0 && <p><strong>{t.about.awards}</strong> {facts.awards.join(', ')}</p>}
+            <h3>{t.about.mapTitle}</h3>
+            <p><strong>{t.about.maryland}</strong> {counties('MD')}</p>
+            <p><strong>{t.about.delaware}</strong> {counties('DE')}</p>
+          </div>
+          <svg class="map" viewBox="19 6 160 221" role="img" aria-label={t.about.mapAlt}>
+            {map.served.map((c) => <path class="map-served" d={c.d} />)}
+            {map.served.map((c) => (
+              <text x={c.x} y={c.y}>{c.name}</text>
+            ))}
+          </svg>
+        </div>
+      </section>
+
+      <section class="questions wrap" id="questions">
+        <h2>{t.faq.title}</h2>
+        <div>
+          {t.faq.items.map((item, i) => (
+            <details open={i === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <nav class="dock" aria-label={t.nav.contact}>
+        <a class="button" href={facts.phoneLink}>{t.callNumber}</a>
+        {facts.whatsapp && <a class="button" href={`https://wa.me/${facts.whatsapp}`}>WhatsApp</a>}
+      </nav>
+      </div>
+    </main>
+
+    <footer class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.body}</p>
+          <a class="phone" href={facts.phoneLink}>{facts.phone}</a>
+          <p class="contact-lines">
+            <a href={mailto}>{facts.email}</a>
+            {facts.whatsapp && <a href={`https://wa.me/${facts.whatsapp}`}>{t.whatsapp}</a>}
+            <span>{facts.town}</span>
+          </p>
+        </div>
+        <Image class="badge" src={badge} alt={t.contact.badgeAlt} width={300} densities={[1, 2]} />
+      </div>
+      <p class="wrap credit">{t.contact.photoCredit}</p>
+    </footer>
+
+  </body>
+</html>
